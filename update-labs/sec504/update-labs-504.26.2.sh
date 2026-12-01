@@ -1,6 +1,11 @@
 #!/bin/bash
 { # this ensures the entire script is downloaded #
 
+# Remove the static login.microsoft.com /etc/hosts entry. It pointed the real
+# Microsoft 365 login at the lab container, breaking browser logins whenever
+# the MSOL lab wasn't running. gomsol adds it and stopmsol removes it.
+sudo sed -i '/^10\.200\.1\.20[[:space:]]\+login\.microsoft\.com$/d' /etc/hosts
+
 # Remove containers stranded on a deleted Docker network. Older lib-docker.sh
 # deleted and recreated sec504network without removing stopped containers, so
 # RITA's clickhouse/syslog-ng/rita containers kept the old network ID and
